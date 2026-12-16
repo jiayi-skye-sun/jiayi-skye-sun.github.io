@@ -6,185 +6,214 @@
 <!-- 不让搜索引擎收录。想让 Google 能搜到时，删掉下一行 -->
 <meta name="robots" content="noindex">
 <title>Jiayi Sun</title>
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Jiayi Sun, M.S. student in Economics and Computation at Duke University. Interested in digital content as a cultural product and a form of marketing communication.">
 <style>
-  :root {
-    --text: #1f2328;
-    --muted: #5b6168;
-    --line: #e3e5e8;
-    --accent: #00539b; /* Duke blue */
-    --bg: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-    font-size: 17px;
-    line-height: 1.65;
-  }
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 64px 24px 48px;
-  }
-  .header {
-    display: flex;
-    align-items: flex-start;
-    gap: 28px;
-    margin-bottom: 40px;
-  }
-  .header-text { flex: 1; }
-  .photo {
-    width: 157px;
-    height: 220px;
-    border-radius: 12px;
-    object-fit: cover;
-    flex-shrink: 0;
-    display: block;
-  }
-  h1 {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0 0 4px;
-  }
-  .role {
-    color: var(--muted);
-    margin: 0 0 20px;
-  }
-  .links {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 6px;
-    margin: 40px 0 16px;
-  }
-  p { margin: 0 0 14px; }
-  ul.plain { margin: 0; padding-left: 1.1em; }
-  ul.plain li { margin-bottom: 6px; }
-  .kw-label { font-weight: 600; }
-  .paper-title { font-weight: 600; }
-  .paper-meta { color: var(--muted); font-size: 0.95rem; margin: 2px 0 6px; }
-  .paper-desc { margin: 0; }
-  .status {
-    display: inline-block;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.75rem;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 0 6px;
-    margin-left: 6px;
-    vertical-align: 2px;
-  }
-  .edu-row { display: flex; justify-content: space-between; gap: 16px; }
-  .edu-row span:last-child { color: var(--muted); white-space: nowrap; }
-  .edu-item { margin-bottom: 10px; }
-  .edu-sub { color: var(--muted); font-size: 0.95rem; }
-  footer {
-    margin-top: 56px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  @media (max-width: 520px) {
-    main { padding-top: 40px; }
-    .edu-row { flex-direction: column; gap: 0; }
-    .header { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .photo { width: 131px; height: 184px; }
-  }
+/* 字体文件放在仓库的 fonts/ 文件夹里（Source Serif 4，SIL Open Font License） */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root { color-scheme: light; }
+body { margin: 0; }
+.sun-view {
+  --sun-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --sun-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sun-book: "Source Serif 4", Georgia, serif;
+  container: sun / inline-size;
+  width: 100%;
+  color: var(--sun-ink);
+  background: var(--sun-bg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+.sun-view, .sun-view * { box-sizing: border-box; }
+.sun-page { display: grid; width: 100%; margin: 0 auto; align-items: start; color: var(--sun-ink); }
+.sun-page :is(header, section, footer, article, nav, div, h1, h2, h3, p, ul, li) {
+  margin: 0; padding: 0; min-width: 0; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left;
+}
+.sun-page .sun-id { display: contents; }
+.sun-photo { display: block; grid-area: photo; object-fit: cover; object-position: 50% 50%; }
+.sun-profile { grid-area: profile; }
+.sun-about { grid-area: about; }
+.sun-research { grid-area: research; }
+.sun-education { grid-area: education; }
+.sun-page h1, .sun-page h2, .sun-page h3 { color: var(--sun-title); text-wrap: balance; }
+.sun-page p { text-wrap: pretty; }
+.sun-page .sun-degree { margin-top: .5rem; color: var(--sun-muted); font: 400 .97rem/1.52 var(--sun-sans); }
+.sun-page .sun-university { white-space: nowrap; }
+.sun-page nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.15rem; margin-top: .75rem; }
+.sun-page a {
+  display: inline-flex; align-items: center; color: var(--sun-accent);
+  font: 400 .94rem/1.8 var(--sun-sans); text-decoration: underline; text-underline-offset: .24em;
+  text-decoration-color: color-mix(in srgb, var(--sun-accent) 36%, transparent);
+  text-decoration-thickness: 1px;
+}
+.sun-page a:hover, .sun-page a:focus-visible { color: var(--sun-title); text-decoration-color: currentColor; }
+.sun-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sun-about p + p { margin-top: .65rem; }
+.sun-page .sun-interests { color: var(--sun-muted); }
+.sun-page .sun-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .18rem 0;
+  font: 400 .9rem/1.5 var(--sun-sans); color: var(--sun-muted); margin: .48rem 0 .8rem;
+}
+.sun-meta span:first-child::after { content: ""; display: inline-block; height: .85em; margin: 0 .72rem; border-right: 1px solid var(--sun-line); vertical-align: -.065em; }
+.sun-page ul { display: grid; list-style: none; gap: .94rem; }
+.sun-page li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .12rem .75rem; align-items: baseline; }
+.sun-page li h3 { font: 600 1.02rem/1.45 var(--sun-serif); text-wrap: pretty; }
+.sun-page li p { grid-column: 1 / -1; color: var(--sun-muted); font-size: 1rem; line-height: 1.48; }
+.sun-date { font: 400 .875rem/1.5 var(--sun-sans); font-variant-numeric: tabular-nums; color: var(--sun-muted); white-space: nowrap; }
+.sun-page footer { grid-area: foot; font: 400 .81rem/1.5 var(--sun-sans); color: var(--sun-muted); }
+@container sun (max-width: 630px) {
+  .sun-page li { grid-template-columns: minmax(0,1fr); }
+  .sun-date { grid-row: 3; }
+  .sun-page .sun-meta { flex-direction: column; }
+  .sun-meta span:first-child::after { display: none; }
+  .sun-page ul { gap: 1.15rem; }
+  .sun-page nav { column-gap: 1rem; }
+}
+@media (pointer: coarse) {
+  .sun-page nav a { min-height: 44px; }
+  .sun-page nav { row-gap: 0; }
+}
+@media print {
+  .sun-view { color-scheme: light; }
+  .sun-view .sun-page { padding: 0; }
+  .sun-page article, .sun-page li { break-inside: avoid; }
+}
+.sun-academic {
+  --sun-bg: #fff;
+  --sun-ink: #232c39;
+  --sun-title: #132b45;
+  --sun-accent: #205a8a;
+  --sun-muted: #526171;
+  --sun-line: #ccd7e1;
+}
+.sun-academic .sun-page {
+  max-width: 956px; padding: clamp(2rem,5.5cqw,4.5rem) clamp(1.4rem,4cqw,2.5rem) 2.3rem;
+  font: 400 1.0625rem/1.62 var(--sun-serif);
+  grid-template-columns: clamp(12rem,24cqw,15rem) minmax(0,1fr);
+  grid-template-areas: "side about" "side research" "side education" ". foot";
+  column-gap: clamp(2rem,6cqw,4.4rem); row-gap: 2.05rem;
+}
+.sun-academic .sun-id { grid-area: side; display: block; }
+.sun-academic .sun-photo { width: 82%; height: auto; aspect-ratio: 569 / 800; border-radius: 4px; }
+.sun-academic h1 { margin-top: 1.3rem; font: 600 clamp(1.9rem,3.8cqw,2.3rem)/1.15 var(--sun-book); letter-spacing: -.015em; }
+.sun-academic .sun-degree { font-size: .9rem; }
+.sun-academic .sun-comma { display: none; }
+.sun-academic .sun-university { display: block; }
+.sun-academic nav { margin-top: 1.25rem; }
+.sun-academic nav a:first-child { flex-basis: 100%; }
+.sun-academic h2 {
+  color: var(--sun-accent); display: flex; align-items: center; gap: 1rem;
+  margin: 0 0 .88rem; text-transform: uppercase; font: 700 .85rem/1.45 var(--sun-sans); letter-spacing: .135em;
+}
+.sun-academic h2::after { content: ""; flex: 1; border-top: 1px solid var(--sun-line); }
+.sun-academic .sun-research h3 { font: 600 1.1rem/1.4 var(--sun-book); }
+.sun-academic .sun-education li h3 { font-weight: 600; }
+.sun-academic .sun-interests { font-style: italic; }
+@container sun (min-width: 721px) and (max-width: 803px) {
+  .sun-academic .sun-meta { flex-direction: column; }
+  .sun-academic .sun-meta span:first-child::after { display: none; }
+}
+@container sun (max-width: 720px) {
+  .sun-academic .sun-page { max-width: 655px; display: flex; flex-direction: column; align-items: stretch; gap: 1.8rem; padding: 2rem clamp(1.12rem,5cqw,2rem); font-size: 1.07rem; }
+  .sun-academic .sun-id { display: grid; grid-template-areas: "photo profile"; grid-template-columns: clamp(5.6rem,24cqw,8rem) minmax(0,1fr); align-items: center; gap: 1.2rem; }
+  .sun-academic .sun-photo { width: 100%; aspect-ratio: 569 / 800; }
+  .sun-academic h1 { margin-top: 0; font-size: 2.2rem; }
+  .sun-academic .sun-degree { font-size: .94rem; max-width: none; margin-top: .3rem; }
+  .sun-academic nav { margin-top: .55rem; }
+  .sun-academic nav a:first-child { flex-basis: auto; }
+}
+@container sun (max-width: 568px) {
+  .sun-academic .sun-id { grid-template-areas: "photo name" "photo degree" "contact contact"; gap: .24rem 1.12rem; }
+  .sun-academic .sun-profile { display: contents; }
+  .sun-academic h1 { grid-area: name; align-self: end; }
+  .sun-academic .sun-degree { grid-area: degree; align-self: start; margin: 0; }
+  .sun-academic nav { grid-area: contact; }
+}
+@container sun (max-width: 390px) {
+  .sun-academic .sun-page nav { column-gap: .75rem; justify-content: space-between; }
+  .sun-academic nav a { font-size: .8625rem; }
+  .sun-academic h1 { font-size: 1.9rem; }
+  .sun-academic .sun-degree { font-size: .87rem; }
+}
+
+/* Research 的项目简介：衬线小一号，蓝灰色 */
+.sun-page .sun-research .sun-description {
+  margin-top: .45rem;
+  font: 400 1rem/1.6 var(--sun-serif); color: var(--sun-muted);
+}
 </style>
 </head>
 <body>
-<main>
-
-  <div class="header">
-    <img class="photo" src="photo.jpg?v=15" alt="Photo of Jiayi Sun">
-    <div class="header-text">
-      <h1>Jiayi Sun</h1>
-      <p class="role">M.S. in Economics &amp; Computation, Duke University</p>
-      <ul class="links">
-        <li><a href="mailto:jiayi.sun2@duke.edu">jiayi.sun2@duke.edu</a></li>
-        <!-- 恢复 CV 链接：去掉下一行的注释符号，并把最新的 cv.pdf 上传到仓库 -->
-        <!-- <li><a href="cv.pdf">CV</a></li> -->
-        <li><a href="https://www.linkedin.com/in/jiayi-skye-sun">LinkedIn</a></li>
-        <li><a href="https://github.com/jiayi-skye-sun">GitHub</a></li>
+<div class="sun-view sun-academic" lang="en">
+  <main class="sun-page">
+    <header class="sun-id">
+      <img class="sun-photo" src="photo.jpg?v=15" alt="Photo of Jiayi Sun" width="569" height="800">
+      <div class="sun-profile">
+        <h1>Jiayi Sun</h1>
+        <p class="sun-degree">M.S. in Economics &amp; Computation<span class="sun-comma">,</span> <span class="sun-university">Duke University</span></p>
+        <nav aria-label="Contact and profiles">
+          <a href="mailto:jiayi.sun2@duke.edu">jiayi.sun2@duke.edu</a>
+          <a href="https://www.linkedin.com/in/jiayi-skye-sun">LinkedIn</a>
+          <a href="https://github.com/jiayi-skye-sun">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <section class="sun-about">
+      <h2>About</h2>
+      <div>
+        <p>Hi, I’m Jiayi, a master’s student in Economics and Computation at Duke University.</p>
+        <p>I am interested in how subtleties of taste, style, and perception shape
+        consumer choices and, in turn, demand and competition. My current interests
+        center on digital content as both a cultural product and a form of marketing
+        communication, and on how generative AI and recommender systems are
+        reshaping its creation and discovery.</p>
+        <p>Methodologically, I work with causal inference and machine learning,
+        particularly for analyzing unstructured data such as text, images, and audio.</p>
+        <p class="sun-interests">Outside of research, I love swimming, music, and modern art.</p>
+      </div>
+    </section>
+    <section class="sun-research">
+      <h2>Research</h2>
+      <!-- 一月 arXiv 上线后：把下面的标题改成链接，例如
+           <h3><a href="https://arxiv.org/abs/XXXX.XXXXX">Auditing AI Labels and Listener Exposure on Spotify</a></h3>
+           并把 "Work in progress" 改成 "arXiv, 2027"。 -->
+      <article>
+        <h3>Auditing AI Labels and Listener Exposure on Spotify</h3>
+        <p class="sun-meta"><span>Work in progress</span> <span>Advised by Richard Jean So and Emily Wenger</span></p>
+        <p class="sun-description">Using a matched-account audit, we study how much AI-generated music
+        appears in Spotify recommendations and how often its AI origin is disclosed
+        to listeners. We also use audio embeddings to compare the stylistic
+        diversity of AI-generated and human-created music within genres.</p>
+      </article>
+    </section>
+    <section class="sun-education">
+      <h2>Education</h2>
+      <ul>
+        <li>
+          <h3>Duke University</h3>
+          <span class="sun-date">2025 – 2027 (expected)</span>
+          <p>M.S. in Economics &amp; Computation</p>
+        </li>
+        <li>
+          <h3>The Chinese University of Hong Kong, Shenzhen</h3>
+          <span class="sun-date">2020 – 2025</span>
+          <p>B.B.A. in Economics (Applied Economics), First Class Honours</p>
+        </li>
+        <li>
+          <h3>Università Bocconi</h3>
+          <span class="sun-date">Spring 2023</span>
+          <p>Exchange student</p>
+        </li>
       </ul>
-    </div>
-  </div>
-
-  <h2>About</h2>
-  <p>
-    I am a master's student in Economics and Computation at Duke University.
-    I am interested in the dual role of digital content as a cultural product
-    and a form of marketing communication, and in how recommender systems and
-    generative AI change what content gets created, discovered, and chosen.
-  </p>
-  <p>
-    Before Duke, I earned a BBA in Economics (Applied Economics) from The
-    Chinese University of Hong Kong, Shenzhen.
-  </p>
-  <p>
-    Outside of research, I love swimming, music, and modern art.
-  </p>
-
-  <h2>Research interests</h2>
-  <p><span class="kw-label">Topics:</span>
-    Marketing communications, creative industries, generative AI,
-    recommender systems.</p>
-  <p><span class="kw-label">Methods:</span>
-    Causal inference, machine learning, unstructured data analysis.</p>
-
-  <h2>Research in progress</h2>
-  <!-- 一月 arXiv 上线后：把下面的标题改成链接，例如
-       <a class="paper-title" href="https://arxiv.org/abs/XXXX.XXXXX">Auditing AI Labels and Listener Exposure on Spotify</a>
-       并把 "Work in progress" 改成 "arXiv, 2027"。 -->
-  <p class="paper-title">
-    Auditing AI Labels and Listener Exposure on Spotify
-    <span class="status">Work in progress</span>
-  </p>
-  <p class="paper-meta">Advised by Richard Jean So and Emily Wenger</p>
-  <p class="paper-desc">
-    We audit how much AI-generated music Spotify serves to listeners and how much
-    of it is labeled as AI, and use audio embeddings to compare it with
-    human-created music.
-  </p>
-
-  <h2>Education</h2>
-  <div class="edu-item">
-    <div class="edu-row"><span>Duke University</span><span>2025 – 2027 (expected)</span></div>
-    <div class="edu-sub">M.S. in Economics &amp; Computation</div>
-  </div>
-  <div class="edu-item">
-    <div class="edu-row"><span>The Chinese University of Hong Kong, Shenzhen</span><span>2020 – 2025</span></div>
-    <div class="edu-sub">B.B.A. in Economics (Applied Economics), First Class Honours</div>
-  </div>
-  <div class="edu-item">
-    <div class="edu-row"><span>Università Bocconi</span><span>Spring 2023</span></div>
-    <div class="edu-sub">Exchange student</div>
-  </div>
-
-  <footer>Last updated December 2026</footer>
-
-</main>
+    </section>
+    <footer>Last updated December 2026</footer>
+  </main>
+</div>
 </body>
 </html>
